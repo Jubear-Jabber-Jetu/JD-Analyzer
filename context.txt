@@ -1,0 +1,772 @@
+// app/(dashboard)/dashboard/page.js
+'use client'
+import React from 'react';
+import { motion } from 'framer-motion';
+import { 
+  TrendingUp,
+  Users,
+  DollarSign,
+  Zap,
+  ArrowRight,
+  BarChart3,
+  FileText,
+  Target
+} from 'lucide-react';
+import Link from 'next/link';
+
+const Dashboard = () => {
+  const benefits = [
+    {
+      icon: DollarSign,
+      title: 'Cost Optimization',
+      description: 'Identify potential savings up to 30% through role redundancy analysis',
+      color: 'emerald'
+    },
+    {
+      icon: Users,
+      title: 'Role Efficiency',
+      description: 'Detect overlapping responsibilities and optimize team structures',
+      color: 'blue'
+    },
+    {
+      icon: BarChart3,
+      title: 'Data-Driven Insights',
+      description: 'Get detailed analytics and actionable recommendations',
+      color: 'purple'
+    },
+    {
+      icon: Zap,
+      title: 'AI-Powered Analysis',
+      description: 'Advanced algorithms process job descriptions in minutes',
+      color: 'orange'
+    }
+  ];
+
+  const features = [
+    'Upload job descriptions or paste text directly',
+    'AI analyzes role similarities and redundancies',
+    'Get detailed cost breakdowns and ROI projections',
+    'Receive implementation roadmaps',
+    'Export comprehensive reports'
+  ];
+
+  return (
+    <div className="p-6 max-w-6xl mx-auto">
+      {/* Header */}
+      <motion.div 
+        className="text-center mb-12"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <h1 className="text-4xl font-bold text-slate-900 mb-4">
+          Workforce Optimization Platform
+        </h1>
+        <p className="text-xl text-slate-600 mb-8 max-w-3xl mx-auto">
+          Leverage AI to analyze your organizational structure, identify redundancies, 
+          and unlock significant cost savings through intelligent workforce optimization.
+        </p>
+        
+        <Link href="/dashboard/analysis">
+          <motion.button 
+            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-lg font-semibold rounded-2xl hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all shadow-lg"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Target className="w-6 h-6 mr-3" />
+            Start Your Analysis
+            <ArrowRight className="w-6 h-6 ml-3" />
+          </motion.button>
+        </Link>
+      </motion.div>
+
+      {/* Benefits Grid */}
+      <motion.div 
+        className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
+        {benefits.map((benefit, index) => (
+          <div key={index} className="bg-white rounded-2xl p-6 border border-slate-200 hover:shadow-lg transition-all">
+            <div className={`inline-flex p-3 rounded-xl mb-4 bg-gradient-to-br ${
+              benefit.color === 'emerald' ? 'from-emerald-500 to-teal-500' :
+              benefit.color === 'blue' ? 'from-blue-500 to-cyan-500' :
+              benefit.color === 'purple' ? 'from-purple-500 to-pink-500' :
+              'from-orange-500 to-red-500'
+            }`}>
+              <benefit.icon className="w-6 h-6 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold text-slate-900 mb-2">{benefit.title}</h3>
+            <p className="text-slate-600 text-sm">{benefit.description}</p>
+          </div>
+        ))}
+      </motion.div>
+
+      {/* How It Works */}
+      <motion.div 
+        className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-8 border border-blue-200 mb-12"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.4 }}
+      >
+        <h2 className="text-2xl font-bold text-slate-900 text-center mb-8">How It Works</h2>
+        <div className="max-w-2xl mx-auto">
+          <div className="space-y-4">
+            {features.map((feature, index) => (
+              <div key={index} className="flex items-center space-x-4">
+                <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                  {index + 1}
+                </div>
+                <p className="text-slate-700">{feature}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Stats */}
+      <motion.div 
+        className="grid md:grid-cols-3 gap-8 text-center"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.6 }}
+      >
+        <div className="bg-white rounded-2xl p-6 border border-slate-200">
+          <div className="text-3xl font-bold text-blue-600 mb-2">2.4M+</div>
+          <div className="text-slate-600">Average Savings Identified</div>
+        </div>
+        <div className="bg-white rounded-2xl p-6 border border-slate-200">
+          <div className="text-3xl font-bold text-purple-600 mb-2">85%</div>
+          <div className="text-slate-600">Accuracy Rate</div>
+        </div>
+        <div className="bg-white rounded-2xl p-6 border border-slate-200">
+          <div className="text-3xl font-bold text-emerald-600 mb-2">15min</div>
+          <div className="text-slate-600">Average Analysis Time</div>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
+export default Dashboard;
+
+// app/(dashboard)/dashboard/analysis/page.js
+'use client'
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import ProjectSetup from '@/components/analysis/ProjectSetup';
+import UploadFiles from '@/components/analysis/UploadFiles';
+import CompanyContext from '@/components/analysis/CompanyContext';
+import ReviewStart from '@/components/analysis/ReviewStart';
+import AnalysisProcessing from './start/page';
+
+const AnalysisPage = () => {
+  const router = useRouter();
+  const [currentStep, setCurrentStep] = useState(1);
+  const [projectData, setProjectData] = useState(null);
+  const [fileData, setFileData] = useState(null);
+  const [companyData, setCompanyData] = useState(null);
+  const [isAnalysisStarted, setIsAnalysisStarted] = useState(false);
+
+  const handleProjectSetupNext = (data) => {
+    setProjectData(data);
+    setCurrentStep(2);
+  };
+
+  const handleUploadNext = (data) => {
+    setFileData(data);
+    setCurrentStep(3);
+  };
+
+  const handleCompanyNext = (data) => {
+    setCompanyData(data);
+    setCurrentStep(4);
+  };
+
+  const handleStartAnalysis = (allData) => {
+    // Here you would typically send data to your backend
+    console.log('Starting analysis with data:', allData);
+    setIsAnalysisStarted(true);
+  };
+
+  const handleBack = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
+  // If analysis has started, show the processing component
+  if (isAnalysisStarted) {
+    return <AnalysisProcessing />;
+  }
+
+  // Render the appropriate step component
+  switch (currentStep) {
+    case 1:
+      return (
+        <ProjectSetup 
+          onNext={handleProjectSetupNext}
+        />
+      );
+    
+    case 2:
+      return (
+        <UploadFiles 
+          onNext={handleUploadNext}
+          onBack={handleBack}
+          projectData={projectData}
+        />
+      );
+    
+    case 3:
+      return (
+        <CompanyContext 
+          onNext={handleCompanyNext}
+          onBack={handleBack}
+          projectData={projectData}
+          fileData={fileData}
+        />
+      );
+    
+    case 4:
+      return (
+        <ReviewStart 
+          onStart={handleStartAnalysis}
+          onBack={handleBack}
+          projectData={projectData}
+          fileData={fileData}
+          companyData={companyData}
+        />
+      );
+    
+    default:
+      return (
+        <ProjectSetup 
+          onNext={handleProjectSetupNext}
+        />
+      );
+  }
+};
+
+export default AnalysisPage;
+
+
+// app/(dashboard)/dashboard/analysis/start/page.js
+'use client'
+import React, { useState, useEffect, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Brain,
+  FileText,
+  Users,
+  Target,
+  BarChart3,
+  CheckCircle,
+  Clock,
+  Zap,
+  ArrowRight,
+  AlertCircle
+} from 'lucide-react';
+import Link from 'next/link';
+
+const AnalysisProcessing = () => {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [completedSteps, setCompletedSteps] = useState([]);
+  const [progress, setProgress] = useState(0);
+  const [isComplete, setIsComplete] = useState(false);
+  const [stepProgress, setStepProgress] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
+
+  const steps = useMemo(() => [
+    {
+      id: 1,
+      title: 'AI parses and structures your job descriptions',
+      description: 'Extracting roles, responsibilities, skills, and requirements',
+      icon: Brain,
+      duration: 4000,
+      details: [
+        'Processing 127 job descriptions',
+        'Extracting role hierarchies',
+        'Identifying core responsibilities',
+        'Mapping skill requirements'
+      ]
+    },
+    {
+      id: 2,
+      title: 'Analyzes role overlap and redundancies',
+      description: 'Computing similarity matrices and identifying duplications',
+      icon: Users,
+      duration: 3500,
+      details: [
+        'Computing role similarity scores',
+        'Detecting responsibility overlaps',
+        'Identifying redundant positions',
+        'Analyzing reporting structures'
+      ]
+    },
+    {
+      id: 3,
+      title: 'Generates optimization recommendations',
+      description: 'Creating actionable insights for workforce efficiency',
+      icon: Target,
+      duration: 3000,
+      details: [
+        'Calculating cost-saving opportunities',
+        'Generating merge recommendations',
+        'Identifying automation potential',
+        'Optimizing team structures'
+      ]
+    },
+    {
+      id: 4,
+      title: 'Creates detailed reports and visualizations',
+      description: 'Building interactive dashboards and export-ready documents',
+      icon: BarChart3,
+      duration: 2500,
+      details: [
+        'Generating executive summary',
+        'Creating visual dashboards',
+        'Building role comparison matrices',
+        'Preparing PDF reports'
+      ]
+    }
+  ], []);
+
+  // Start animation after hydration
+  useEffect(() => {
+    console.log('🚀 Starting animation timer');
+    const timer = setTimeout(() => {
+      console.log('✅ Animation started, hasStarted = true');
+      setHasStarted(true);
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    console.log('🔄 useEffect triggered:', { hasStarted, currentStep, isComplete, stepsLength: steps.length });
+    
+    if (hasStarted && currentStep < steps.length && !isComplete) {
+      const step = steps[currentStep];
+      console.log(`🎯 Starting step ${currentStep + 1}:`, step.title);
+      
+      const interval = setInterval(() => {
+        setStepProgress(prev => {
+          const newProgress = prev + (100 / (step.duration / 100));
+          
+          if (newProgress >= 100) {
+            console.log(`✅ Step ${currentStep + 1} completed`);
+            clearInterval(interval);
+            
+            setCompletedSteps(prev => {
+              const updated = [...prev, currentStep];
+              console.log('📝 Updated completed steps:', updated);
+              return updated;
+            });
+            
+            setTimeout(() => {
+              const nextStep = currentStep + 1;
+              console.log(`➡️ Moving to step ${nextStep + 1}`);
+              
+              setCurrentStep(nextStep);
+              setStepProgress(0);
+              setProgress((nextStep) / steps.length * 100);
+              
+              if (currentStep === steps.length - 1) {
+                console.log('🏁 All steps completed, setting isComplete = true');
+                setTimeout(() => setIsComplete(true), 500);
+              }
+            }, 200);
+            return 100;
+          }
+          return newProgress;
+        });
+      }, 100);
+
+      return () => {
+        console.log(`🛑 Cleaning up interval for step ${currentStep + 1}`);
+        clearInterval(interval);
+      };
+    }
+  }, [currentStep, isComplete, steps, hasStarted]);
+
+  const totalEstimatedTime = useMemo(() => 
+    steps.reduce((acc, step) => acc + step.duration, 0), [steps]);
+  
+  const elapsedTime = useMemo(() => 
+    steps.slice(0, currentStep).reduce((acc, step) => acc + step.duration, 0) + 
+    (currentStep < steps.length ? (stepProgress / 100) * steps[currentStep].duration : 0),
+    [steps, currentStep, stepProgress]);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
+      <div className="max-w-2xl w-full">
+        {/* Header */}
+        <motion.div 
+          className="text-center mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <Brain className="w-8 h-8 text-white" />
+          </div>
+          <h1 className="text-3xl font-bold text-slate-900 mb-2">
+            {isComplete ? 'Analysis Complete!' : 'Analyzing Your Organization'}
+          </h1>
+          <p className="text-slate-600">
+            {isComplete 
+              ? 'Your organizational insights are ready for review'
+              : 'Our AI is processing your data to generate actionable insights'
+            }
+          </p>
+        </motion.div>
+
+        {/* Progress Overview */}
+        <motion.div 
+          className="bg-white rounded-2xl p-6 mb-6 shadow-sm border border-slate-200"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <span className="text-sm font-medium text-slate-700">Overall Progress</span>
+            <span className="text-sm text-slate-600">
+              {Math.round(elapsedTime / 1000)}s / {Math.round(totalEstimatedTime / 1000)}s
+            </span>
+          </div>
+          <div className="w-full bg-slate-200 rounded-full h-3">
+            <motion.div
+              className="h-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full"
+              initial={{ width: 0 }}
+              animate={{ width: `${progress}%` }}
+              transition={{ duration: 0.5 }}
+            />
+          </div>
+        </motion.div>
+
+        {/* Steps */}
+        <div className="space-y-4">
+          {steps.map((step, index) => {
+            const isActive = index === currentStep && !isComplete;
+            const isCompleted = completedSteps.includes(index);
+            const isPending = index > currentStep;
+
+            return (
+              <motion.div
+                key={step.id}
+                className={`bg-white rounded-2xl p-6 border transition-all ${
+                  isActive ? 'border-blue-300 shadow-lg' :
+                  isCompleted ? 'border-emerald-300 bg-emerald-50' :
+                  'border-slate-200'
+                }`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <div className="flex items-start space-x-4">
+                  {/* Step Icon */}
+                  <div className={`p-3 rounded-xl transition-all ${
+                    isCompleted ? 'bg-emerald-500' :
+                    isActive ? 'bg-gradient-to-br from-blue-600 to-purple-600' :
+                    'bg-slate-200'
+                  }`}>
+                    {isCompleted ? (
+                      <CheckCircle className="w-6 h-6 text-white" />
+                    ) : (
+                      <step.icon className={`w-6 h-6 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                    )}
+                  </div>
+
+                  {/* Step Content */}
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className={`font-semibold ${
+                        isCompleted ? 'text-emerald-900' :
+                        isActive ? 'text-slate-900' :
+                        'text-slate-600'
+                      }`}>
+                        Step {step.id}: {step.title}
+                      </h3>
+                      {isActive && (
+                        <div className="flex items-center text-blue-600">
+                          <Zap className="w-4 h-4 mr-1 animate-pulse" />
+                          <span className="text-sm font-medium">Processing</span>
+                        </div>
+                      )}
+                      {isCompleted && (
+                        <div className="flex items-center text-emerald-600">
+                          <CheckCircle className="w-4 h-4 mr-1" />
+                          <span className="text-sm font-medium">Complete</span>
+                        </div>
+                      )}
+                      {isPending && (
+                        <div className="flex items-center text-slate-400">
+                          <Clock className="w-4 h-4 mr-1" />
+                          <span className="text-sm">Pending</span>
+                        </div>
+                      )}
+                    </div>
+                    
+                    <p className={`text-sm mb-3 ${
+                      isCompleted ? 'text-emerald-700' :
+                      isActive ? 'text-slate-700' :
+                      'text-slate-500'
+                    }`}>
+                      {step.description}
+                    </p>
+
+                    {/* Step Progress Bar */}
+                    {isActive && (
+                      <div className="mb-3">
+                        <div className="w-full bg-slate-200 rounded-full h-2">
+                          <motion.div
+                            className="h-2 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${stepProgress}%` }}
+                            transition={{ duration: 0.1 }}
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Step Details */}
+                    <AnimatePresence>
+                      {(isActive || isCompleted) && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="space-y-2"
+                        >
+                          {step.details.map((detail, detailIndex) => (
+                            <motion.div
+                              key={detailIndex}
+                              className="flex items-center text-sm"
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: detailIndex * 0.1 }}
+                            >
+                              <div className={`w-1.5 h-1.5 rounded-full mr-3 ${
+                                isCompleted ? 'bg-emerald-500' :
+                                (isActive && stepProgress > (detailIndex / step.details.length * 100)) ? 'bg-blue-500' :
+                                'bg-slate-300'
+                              }`} />
+                              <span className={`${
+                                isCompleted ? 'text-emerald-700' :
+                                (isActive && stepProgress > (detailIndex / step.details.length * 100)) ? 'text-slate-700' :
+                                'text-slate-500'
+                              }`}>
+                                {detail}
+                              </span>
+                            </motion.div>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Results Summary */}
+        <AnimatePresence>
+          {isComplete && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-8 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border border-emerald-200"
+            >
+              <div className="text-center">
+                <CheckCircle className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
+                <h3 className="text-xl font-bold text-emerald-900 mb-2">Analysis Complete!</h3>
+                <p className="text-emerald-700 mb-6">
+                  Identified $2.4M in potential savings across 127 roles with 23% redundancy detected
+                </p>
+                <div className="grid grid-cols-3 gap-4 text-center mb-6">
+                  <div>
+                    <div className="text-2xl font-bold text-emerald-900">$2.4M</div>
+                    <div className="text-sm text-emerald-700">Potential Savings</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-emerald-900">23%</div>
+                    <div className="text-sm text-emerald-700">Role Redundancy</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-emerald-900">47</div>
+                    <div className="text-sm text-emerald-700">Recommendations</div>
+                  </div>
+                </div>
+                <Link href={'/dashboard/analysis/start/report'}>
+                    <button className="flex items-center mx-auto px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-medium hover:from-emerald-700 hover:to-teal-700 transition-all transform hover:scale-105">
+                    View Results Dashboard
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                    </button>
+                </Link>
+                
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Cancel Option */}
+        {!isComplete && (
+          <motion.div 
+            className="text-center mt-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <button className="text-slate-600 hover:text-slate-800 text-sm font-medium transition-colors">
+              Cancel Analysis
+            </button>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AnalysisProcessing;
+
+// app/(dashboard)/dashboard/analysis/start/report/page.js
+'use client'
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { 
+  Download,
+  Share,
+  FileText,
+  Users,
+  BarChart3
+} from 'lucide-react';
+
+// Import the three components
+import Overview from '../../../../../../components/reports/Overview';
+import Details from '../../../../../../components/reports/Details';
+import Recommendations from '../../../../../../components/reports/Recommendations';
+
+const ResultsDashboard = () => {
+  const [currentView, setCurrentView] = useState('overview');
+  const [selectedDepartment, setSelectedDepartment] = useState('all');
+
+  const departmentData = [
+    'Engineering', 'Sales', 'Marketing', 'Operations', 'HR', 'Finance'
+  ];
+
+  const fadeInUp = {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.5 }
+  };
+
+  const renderCurrentView = () => {
+    switch (currentView) {
+      case 'overview':
+        return <Overview />;
+      case 'details':
+        return <Details />;
+      case 'recommendations':
+        return <Recommendations />;
+      default:
+        return <Overview />;
+    }
+  };
+
+  return (
+    <div className="p-6 space-y-6 bg-slate-50 min-h-screen">
+      {/* Header */}
+      <motion.div 
+        className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0"
+        {...fadeInUp}
+      >
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Q1 Workforce Analysis Results</h1>
+          <p className="text-slate-600 mt-1">Analysis completed on March 20, 2024 • 127 roles analyzed</p>
+        </div>
+        <div className="flex items-center space-x-3">
+          <select 
+            value={selectedDepartment} 
+            onChange={(e) => setSelectedDepartment(e.target.value)}
+            className="px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="all">All Departments</option>
+            {departmentData.map(dept => (
+              <option key={dept} value={dept}>{dept}</option>
+            ))}
+          </select>
+          <button className="flex items-center px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50">
+            <Share className="w-4 h-4 mr-2" />
+            Share
+          </button>
+          <button className="flex items-center px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700">
+            <Download className="w-4 h-4 mr-2" />
+            Export Report
+          </button>
+        </div>
+      </motion.div>
+
+      {/* View Mode Tabs */}
+      <motion.div 
+        className="bg-white rounded-xl p-1 border border-slate-200 inline-flex"
+        {...fadeInUp}
+        transition={{ delay: 0.1 }}
+      >
+        {[
+          { key: 'overview', label: 'Overview', icon: BarChart3 },
+          { key: 'details', label: 'Details', icon: FileText },
+          { key: 'recommendations', label: 'Recommendations', icon: Users }
+        ].map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setCurrentView(tab.key)}
+            className={`flex items-center px-6 py-2 rounded-lg font-medium transition-all ${
+              currentView === tab.key 
+                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white' 
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <tab.icon className="w-4 h-4 mr-2" />
+            {tab.label}
+          </button>
+        ))}
+      </motion.div>
+
+      {/* Main Content */}
+      <motion.div 
+        key={currentView}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+      >
+        {renderCurrentView()}
+      </motion.div>
+
+      {/* Action Center */}
+      <motion.div 
+        className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-6 border border-blue-200"
+        {...fadeInUp}
+        transition={{ delay: 0.5 }}
+      >
+        <h3 className="text-xl font-semibold text-slate-900 mb-4">Next Steps</h3>
+        <div className="grid md:grid-cols-3 gap-4">
+          <button className="flex items-center p-4 bg-white rounded-xl border border-slate-200 hover:shadow-md transition-all">
+            <FileText className="w-5 h-5 text-blue-600 mr-3" />
+            <span className="font-medium text-slate-900">Generate Executive Report</span>
+          </button>
+          <button className="flex items-center p-4 bg-white rounded-xl border border-slate-200 hover:shadow-md transition-all">
+            <Users className="w-5 h-5 text-purple-600 mr-3" />
+            <span className="font-medium text-slate-900">Schedule Implementation</span>
+          </button>
+          <button className="flex items-center p-4 bg-white rounded-xl border border-slate-200 hover:shadow-md transition-all">
+            <BarChart3 className="w-5 h-5 text-emerald-600 mr-3" />
+            <span className="font-medium text-slate-900">Track Progress</span>
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
+export default ResultsDashboard;
